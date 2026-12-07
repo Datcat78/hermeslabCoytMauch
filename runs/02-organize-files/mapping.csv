@@ -1,0 +1,4 @@
+source,station,date,destination,md5
+export_a.csv,Hays,2026-11-20,archived/Hays/2026-11-20.csv,850dac23877418538d749ceb0dc28193
+export_b.csv,Salina,2026-11-20,archived/Salina/2026-11-20.csv,ac92afc353026c0b5693cc58904d9958
+export_c.csv,Hays,2026-11-21,archived/Hays/2026-11-21.csv,db49c4dea216b65d449fe63dc540a111
