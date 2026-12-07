@@ -1097,7 +1097,7 @@ Fix a bug in the daily-weather-report skill at /opt/data/skills/daily-weather-re
 
 ### Hermes reply (terminal output, including reasoning panels, patch diffs and tool lines)
 
-Coyt copied everything he could. The paste begins partway through the session.
+Coyt copied everything they could. The paste begins partway through the session.
 Long box-drawing border lines are shortened. All other text is as pasted.
 
 ````text

@@ -24,7 +24,7 @@ verification passes.
 1. Run the helper with the CSV, the report date, and the output folder:
 
    ```bash
-   python3 /opt/data/skills/daily-weather-report/scripts/daily_report.py \
+   python3 /opt/data/.hermes/skills/daily-weather-report/scripts/daily_report.py \
      /path/to/observations.csv 2026-11-20 /path/to/output
    ```
 
