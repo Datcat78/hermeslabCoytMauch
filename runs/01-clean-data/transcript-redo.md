@@ -148,5 +148,5 @@ line is shortened; all other text is as pasted.
 - **Later edit to the header (2026-12-06, at Coyt's request):** the first line
   of `clean.py` was changed locally from `# INF601` to
   `# INF601 - Advanced Programming in Python`, to match the full course header.
-  No other line changed. The file is now 37 bytes longer than the 3944-byte
+  No other line changed. The file is now 3977 bytes, 33 more than the 3944-byte
   copy on the server, which still has the short header.
