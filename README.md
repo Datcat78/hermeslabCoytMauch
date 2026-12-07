@@ -1,6 +1,6 @@
 # INF601 Hermes Lab
 
-Coyt Mauch. In this lab I used the Hermes agent on the course server to run
+In this lab I used the Hermes agent on the course server to run
 three small weather-data automations, then taught it a reusable skill. All the
 evidence is in this repo: the prompts I sent, Hermes's replies, the output
 files, and the checks I ran on them.
