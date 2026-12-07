@@ -1,4 +1,4 @@
-# INF601
+# INF601 - Advanced Programming in Python
 # Coyt Mauch
 # Hermes Lab
 

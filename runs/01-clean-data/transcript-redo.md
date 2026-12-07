@@ -145,3 +145,8 @@ line is shortened; all other text is as pasted.
 - Data rows (header excluded): observations.csv 7, cleaned.csv 5, rejected.csv 1, matching validation.md.
 - md5 of observations.csv: `67b987180c221aaf759ead9a1d270bab`, matching the server.
 - Rows were also recomputed independently from observations.csv: the Hays 12:00 duplicate was removed and the Salina 12:00 row was rejected. cleaned.csv and rejected.csv match exactly.
+- **Later edit to the header (2026-12-06, at Coyt's request):** the first line
+  of `clean.py` was changed locally from `# INF601` to
+  `# INF601 - Advanced Programming in Python`, to match the full course header.
+  No other line changed. The file is now 37 bytes longer than the 3944-byte
+  copy on the server, which still has the short header.

@@ -152,13 +152,19 @@ checking that work and keeping a reviewable record of it.
 
 ## Final Project Decision
 
-For my weather dashboard I will use **both, with separate roles**:
+This lab feeds directly into my **Week 13 final-project outline** for the
+weather dashboard. For that project I will use **both tools, with separate
+roles**:
 
 - **Claude Code** will build the dashboard code in my repo, where I can test
   it, review the diffs and keep the git history.
 - **Hermes** will run the server-side jobs. For example, it can run the
   `daily-weather-report` skill each day to produce the data the dashboard
   shows, and send a summary over Telegram.
+
+The Agent Skill confirms my original Week 13 outline: in a fresh session,
+Hermes found the installed `daily-weather-report` skill by name and generated
+a report that I could verify against the CSV.
 
 **What I'll carry over from this lab:**
 - Install skills in `/opt/data/.hermes/skills` and confirm them with
@@ -182,6 +188,8 @@ For my weather dashboard I will use **both, with separate roles**:
     shortened border lines
   - drafted this README
   - made the git commits, each marked as co-authored
+- **ChatGPT** helped me troubleshoot the initial setup of my Hermes Telegram
+  bot.
 - **I** sent every prompt to Hermes and approved its commands. I copied files
   with `scp` and `ssh`, and made the decisions: redoing run 1, approving the
   copies in run 2, fixing and moving the skill, and choosing the final-project
