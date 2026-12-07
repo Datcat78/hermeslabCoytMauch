@@ -381,35 +381,30 @@ def _parse_report(report_path: Path) -> dict[str, object]:
         elif "Temp °F" in header and "Reason" not in header:
             duplicate_table = (header, body)
 
-    if station_table is None:
-        if counts.get("Rows for report date") == 0:
-            start = text.find("## Station Summary")
-            end = text.find("## Rejected Rows")
-            section = text[start:end].strip() if start != -1 and end != -1 else ""
-            rejected_start = text.find("## Rejected Rows")
-            duplicates_start = text.find("## Removed Duplicates")
-            rejected_section = (
-                text[rejected_start:duplicates_start].strip()
-                if rejected_start != -1 and duplicates_start != -1
-                else ""
-            )
-            duplicates_section = text[duplicates_start:].strip()
-            if (
-                section == "## Station Summary\n\nNo station observations were available for this date."
-                and rejected_section == "## Rejected Rows\n\nNone."
-                and duplicates_section == "## Removed Duplicates\n\nNone."
-            ):
-                return {
-                    "counts": counts,
-                    "stations": [],
-                    "rejected": [],
-                    "duplicates": [],
-                    "has_station_table": False,
-                    "station_section": section,
-                }
-        raise ReportError("report has no station summary table")
-    if not any("Rows used" in key for key in counts):
+    if "Rows used" not in counts:
         raise ReportError("report is missing the counts block")
+
+    if station_table is None:
+        if counts["Rows used"] != 0:
+            raise ReportError(
+                f"report has no station summary table but Rows used is {counts['Rows used']}"
+            )
+        start = text.find("## Station Summary")
+        end = text.find("## Rejected Rows")
+        section = text[start:end].strip() if start != -1 and end != -1 and end > start else ""
+        if section != "## Station Summary\n\nNo station observations were available for this date.":
+            raise ReportError(
+                "report has no station summary table and Rows used is 0; "
+                "expected the empty-date notice"
+            )
+        return {
+            "counts": counts,
+            "stations": [],
+            "rejected": rejected_table[1] if rejected_table else [],
+            "duplicates": duplicate_table[1] if duplicate_table else [],
+            "has_station_table": False,
+            "station_section": section,
+        }
 
     return {
         "counts": counts,
@@ -503,7 +498,7 @@ def verify_report(report_path: Path, csv_path: Path, report_date: str) -> list[s
         for index, row in enumerate(table, start=1):
             if not row or not any(cell.strip() for cell in row):
                 problems.append(f"{label} table has an empty row #{index}")
-            elif label != "rejected" and any(not cell for cell in row):
+            elif not (label in ("rejected", "duplicates")) and any(not cell for cell in row):
                 problems.append(f"{label} table row #{index} has an empty cell: {row}")
 
     rejected_lines: list[int] = []
