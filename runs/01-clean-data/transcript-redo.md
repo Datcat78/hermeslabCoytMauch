@@ -107,7 +107,8 @@ Redone from scratch, nothing assumed from before.
 ## Follow-up: remove leftover file (same session)
 
 Terminal output pasted as shown, including Hermes's tool-activity lines and the
-status line it printed after the previous reply.
+status line it printed after the previous reply. The long box-drawing border
+line is shortened; all other text is as pasted.
 
 ```text
   💾 Self-improvement review: Patched SKILL.md in skill 'data-export-audit' (1 replacement). · User profile updated
